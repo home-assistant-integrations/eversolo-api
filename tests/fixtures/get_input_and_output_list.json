@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "inputData": [
+    { "name": "Internal player", "historyName": "Internal player", "tag": "XMOS", "isEdit": false, "index": 0,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=XMOS.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=XMOS_select.png" },
+    { "name": "USB audio in", "historyName": "USB audio in", "tag": "USB", "isEdit": false, "index": 1,
+      "icon": "/SystemSettings/getItemSettingIcon?iconName=USBB.png",
+      "selecticon": "/SystemSettings/getItemSettingIcon?iconName=USBB_select.png" }
+  ],
+  "inputIndex": 0,
+  "outputData": [
+    { "name": "BAL-XLR", "tag": "XLR", "enable": true, "icon": "…out_XLR.png", "selecticon": "…out_XLR_select.png" },
+    { "name": "Analog-RCA", "tag": "RCA", "enable": true, "icon": "…out_RCA0.png", "selecticon": "…out_RCA0_select.png" },
+    { "name": "XLR/RCA", "tag": "XLRRCA", "enable": true, "icon": "…out_XLR_RCA.png", "selecticon": "…out_XLR_RCA_select.png" },
+    { "name": "HDMI main port", "tag": "HDMI", "enable": true, "icon": "…out_HDMI.png", "selecticon": "…out_HDMI_select.png" },
+    { "name": "HDMI audio port", "tag": "HDMI2", "enable": true, "icon": "…out_HDMI.png", "selecticon": "…out_HDMI_select.png" },
+    { "name": "OPT/COAX", "tag": "SPDIF", "enable": true, "icon": "…out_SPDIF.png", "selecticon": "…out_SPDIF_select.png" },
+    { "name": "USB audio output", "tag": "USB", "enable": false, "icon": "…out_USB.png", "selecticon": "…out_USB_select.png" }
+  ],
+  "outputInfo": {
+    "vidPid": "",
+    "name": "",
+    "format": "MAT: 8 ch,48kHz\nDolby_Digital+/ATMOS: 8 ch,48kHz\nDTS: 6 ch,48kHz\nAC-3: 6 ch,48kHz\nPCM: 6 ch,24bit,192kHz\n",
+    "sampleRate": "",
+    "infolist": [ { "title": "Format:", "value": "MAT: 8 ch,48kHz\n" } ],
+    "isConnect": true,
+    "setUrl": "/SystemSettings/audioSettings/getHDMIOutputOption",
+    "title": "HDMI main port",
+    "option": 3
+  },
+  "outputIndex": 3
+}

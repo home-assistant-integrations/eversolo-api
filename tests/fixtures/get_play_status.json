@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "video": {
+    "status": 1,
+    "title": "变形金刚2.+Transformers Revenge of the Fallen 2009 IMAX Edition BluRay 1080p AVC DTS-HDMA5.1-greyfeeling@CHDBits",
+    "path": "/mnt/nfs/192.168.11.113#share1/Movie/原盘2D/变形金刚2.+Transformers ...",
+    "currentPosition": 3494,
+    "duration": 9024932,
+    "width": 1920,
+    "height": 1080,
+    "fps": 23.97599983215332,
+    "formt": "H264",
+    "filesize": "",
+    "bitrate": "",
+    "output": "1920X1080P @ 23.976Hz YUV444 10Bits SDR",
+    "subtitleInfo": "English PGS (1/7)",
+    "audioInfo": "English DTS-HD MA 2.0 48.0KHz (1/4)"
+  },
+  "subtitle": { "index": 1, "information": "English PGS (1/7)" },
+  "audio": { "index": 0, "information": "English DTS-HD MA 2.0 48.0KHz (1/4)" },
+  "playMode": { "index": 0, "information": "Off" },
+  "zoom": { "index": 1, "information": "Fit" },
+  "3D": { "index": -1, "information": "", "isMvc3D": false }
+}

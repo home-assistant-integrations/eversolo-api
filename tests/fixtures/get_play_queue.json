@@ -1,0 +1,43 @@
+{
+  "id": 0,
+  "start": 0,
+  "count": -1,
+  "total": 23,
+  "array": [
+    {
+      "MQAReplayGain": "none",
+      "MQAUiState": 0,
+      "SampleRate": 192000,
+      "addedTime": 1752030895516,
+      "album": "64bit 192Khz",
+      "albumArtist": "Angelica",
+      "albumId": 3,
+      "artist": "Angelica",
+      "artistIdList": ["3"],
+      "artistIds": "3",
+      "audioType": 0,
+      "bitrate": 24576006,
+      "bits": 64,
+      "channels": 2,
+      "duration": 257485,
+      "exist": true,
+      "extension": "wav",
+      "favor": false,
+      "fileName": "原声母带-Angelica (Featuring Rodrigo Y Gabriela)",
+      "hashcode": -1079429328,
+      "id": 7,
+      "isLossless": false,
+      "isMQA": false,
+      "isShowQueue": true,
+      "sampleRate": 192000,
+      "sources": "1",
+      "state": 2,
+      "tag": 1,
+      "title": "原声母带-Angelica (Featuring Rodrigo Y Gabriela)",
+      "uri": "/Music/009_Music/001_192K/64bit 192Khz/原声母带-Angelica (Featuring Rodrigo Y Gabriela).wav",
+      "type": 1,
+      "databaseId": 7,
+      "active": true
+    }
+  ]
+}

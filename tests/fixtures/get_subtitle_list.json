@@ -1,0 +1,11 @@
+{
+  "status": 200,
+  "currentIndex": 1,
+  "size": 8,
+  "subtitles": [
+    { "title": "Off", "laungaue": "", "subtitleFormat": -1, "isExternal": false, "isClose": true, "index": 0 },
+    { "title": "English PGS", "laungaue": "en", "subtitleFormat": 3, "isExternal": false, "isClose": false, "index": 1 },
+    { "title": "French PGS", "laungaue": "fr", "subtitleFormat": 3, "isExternal": false, "isClose": false, "index": 2 },
+    { "title": "Chinese PGS", "laungaue": "zh", "subtitleFormat": 3, "isExternal": false, "isClose": false, "index": 3 }
+  ]
+}

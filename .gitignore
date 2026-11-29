@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment
+.venv/
+
+# Build output
+build/
+dist/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDEs / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local environment / secrets
+.env
+.env.*
+
+# Claude Code: keep shared skills/commands, ignore personal settings
+.claude/settings.local.json
