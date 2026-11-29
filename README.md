@@ -145,3 +145,9 @@ uv run mypy src
 
 Tests run against a local `aiohttp.web` fake device serving the sample payloads from the API
 document (`tests/fixtures/`), so no hardware is needed.
+
+## License
+
+Copyright 2026 Thomas Bonk
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
