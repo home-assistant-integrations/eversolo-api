@@ -6,13 +6,18 @@ readme = "README.md"
 authors = [
     { name = "Thomas Bonk", email = "thomas@meandmymac.de" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 keywords = ["eversolo", "zidoo", "dmp", "streamer", "home-assistant", "asyncio"]
 classifiers = [
+    "Development Status :: 3 - Alpha",
     "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Home Automation",
     "Topic :: Multimedia :: Sound/Audio",
@@ -21,6 +26,12 @@ classifiers = [
 dependencies = [
     "aiohttp>=3.9",
 ]
+
+[project.urls]
+Homepage = "https://github.com/home-assistant-integrations/eversolo-api"
+Source = "https://github.com/home-assistant-integrations/eversolo-api"
+Issues = "https://github.com/home-assistant-integrations/eversolo-api/issues"
+Changelog = "https://github.com/home-assistant-integrations/eversolo-api/blob/main/CHANGELOG.md"
 
 [project.scripts]
 eversolo-api = "eversolo_api.cli:main"
@@ -44,11 +55,11 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py313"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ASYNC", "PT"]
 
 [tool.mypy]
 strict = true
-python_version = "3.13"
+python_version = "3.12"

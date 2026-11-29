@@ -34,3 +34,10 @@ def test_exception_hierarchy() -> None:
         eversolo_api.EversoloResponseError,
     ):
         assert issubclass(exc, eversolo_api.EversoloError)
+
+
+def test_version_matches_metadata() -> None:
+    from importlib.metadata import version
+
+    assert eversolo_api.__version__ == version("eversolo-api")
+    assert eversolo_api.__version__.count(".") >= 2

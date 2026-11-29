@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from importlib.metadata import PackageNotFoundError, version
+
 from .client import EversoloClient
 from .const import DEFAULT_PORT, DEFAULT_TIMEOUT
 from .enums import Key, LoopMode, PlaybackState, PowerAction
@@ -34,6 +36,11 @@ from .models import (
 )
 from .wol import send_magic_packet
 
+try:
+    __version__ = version("eversolo-api")
+except PackageNotFoundError:  # pragma: no cover - running from an uninstalled tree
+    __version__ = "0.0.0"
+
 __all__ = [
     "DEFAULT_PORT",
     "DEFAULT_TIMEOUT",
@@ -65,5 +72,6 @@ __all__ = [
     "VideoPlaylist",
     "VideoStatus",
     "VolumeInfo",
+    "__version__",
     "send_magic_packet",
 ]

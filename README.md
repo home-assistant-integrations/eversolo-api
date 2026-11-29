@@ -1,12 +1,13 @@
 # eversolo-api
 
-![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue)
+[![CI](https://github.com/home-assistant-integrations/eversolo-api/actions/workflows/ci.yml/badge.svg)](https://github.com/home-assistant-integrations/eversolo-api/actions/workflows/ci.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Typed](https://img.shields.io/badge/typing-mypy%20strict-blue)
 ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
 
-> **Status:** alpha (`0.1.0`). The API may still change, and the package is not yet
-> published on PyPI. Until then, install from a checkout with `uv pip install .`.
+> **Status:** alpha (`0.1.0`). The API may still change between minor versions; see the
+> [changelog](CHANGELOG.md).
 
 Async, fully typed Python client for the network control API of **Eversolo DMP streamers**
 (DMP-A6, DMP-A8, …). Eversolo devices run Zidoo firmware and expose the *Zidoo Network Open
@@ -19,13 +20,30 @@ API* over plain HTTP on port `9529` without authentication. The full endpoint re
 - Wake-on-LAN helper
 - Small diagnostic CLI
 
-Requires Python 3.13+.
+Requires Python 3.12+.
 
 ## Installation
 
+From PyPI (once a release is published):
+
 ```bash
-uv add eversolo-api      # or: pip install eversolo-api
+uv add eversolo-api              # or: pip install eversolo-api
 ```
+
+From GitHub, pinned to a release tag:
+
+```bash
+uv add "eversolo-api @ git+https://github.com/home-assistant-integrations/eversolo-api@v0.1.0"
+# or: pip install "git+https://github.com/home-assistant-integrations/eversolo-api@v0.1.0"
+```
+
+In a Home Assistant integration, list it in `manifest.json`:
+
+```json
+"requirements": ["eversolo-api==0.1.0"]
+```
+
+The only runtime dependency is `aiohttp>=3.9`.
 
 ## Usage
 
@@ -164,6 +182,14 @@ uv run mypy src
 
 Tests run against a local `aiohttp.web` fake device serving the sample payloads from the API
 document (`tests/fixtures/`), so no hardware is needed.
+
+### Releasing
+
+1. Bump `version` in `pyproject.toml` (`uv version --bump minor`) and move the
+   `[Unreleased]` entries in `CHANGELOG.md` under the new version.
+2. Commit, then tag and push: `git tag v<version> && git push origin main v<version>`.
+3. The `Publish to PyPI` workflow checks that the tag matches the version, runs the tests,
+   builds, and publishes via PyPI trusted publishing.
 
 ## Contributing
 
