@@ -1,5 +1,13 @@
 # eversolo-api
 
+![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue)
+![Typed](https://img.shields.io/badge/typing-mypy%20strict-blue)
+![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green)
+![Status: alpha](https://img.shields.io/badge/status-alpha-orange)
+
+> **Status:** alpha (`0.1.0`). The API may still change, and the package is not yet
+> published on PyPI. Until then, install from a checkout with `uv pip install .`.
+
 Async, fully typed Python client for the network control API of **Eversolo DMP streamers**
 (DMP-A6, DMP-A8, …). Eversolo devices run Zidoo firmware and expose the *Zidoo Network Open
 API* over plain HTTP on port `9529` without authentication. The full endpoint reference is in
@@ -113,6 +121,17 @@ await client.wake()
 - `pause_video()` / `resume_video()` assume `changeStatus` `0` = pause and `1` = play;
   this is not documented upstream.
 
+## Tested devices
+
+| Device | Firmware | Verified | Notes |
+| --- | --- | --- | --- |
+| DMP-A6 | v1.6.40 | Read-only endpoints (device info, music state, play queue, audio I/O, power options) | Offers power tag `screen`, no `standby`. Video endpoints answer status `801` when no video player is active. Queue entries carry the sample rate in `SampleRate`. |
+
+Commands that change the device's state (keys, power, input/output switching, video
+play/pause) are covered by tests against a fake device only. Other Eversolo / Zidoo-firmware
+models (DMP-A8, …) are expected to work, since they share the same API. Reports are welcome,
+see [Contributing](#contributing).
+
 ## CLI
 
 ```bash
@@ -145,6 +164,27 @@ uv run mypy src
 
 Tests run against a local `aiohttp.web` fake device serving the sample payloads from the API
 document (`tests/fixtures/`), so no hardware is needed.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+- **Bug reports:** include the device model, the firmware version (`eversolo-api <host> info`),
+  and the raw response of the failing endpoint (`eversolo-api <host> --raw <command>`).
+- **New devices or firmware:** capture raw responses with `--raw`, anonymize the MAC and IP
+  addresses, add them to `tests/fixtures/`, and write a regression test (see
+  `tests/test_dmp_a6.py`). Then add the device to [Tested devices](#tested-devices).
+- **Before opening a PR:** run the checks from [Development](#development). Ruff,
+  `mypy --strict` and pytest must all pass.
+- **Spec changes:** behavior is specified in `openspec/specs/`. Larger changes go through an
+  OpenSpec change (`/opsx:propose`).
+
+## Disclaimer
+
+This is an independent project. It is not affiliated with, endorsed by, or supported by
+Eversolo or Zidoo. "Eversolo", "Zidoo" and product names are trademarks of their respective
+owners. The library uses the publicly documented Zidoo Network Open API. Use it at your own
+risk: power, reboot and input/output commands act on your device directly.
 
 ## License
 
